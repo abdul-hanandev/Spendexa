@@ -1,0 +1,45 @@
+# ===== Compiled Binaries =====
+*.exe
+*.out
+*.o
+*.obj
+*.a
+*.lib
+*.dll
+*.so
+*.dSYM/
+
+# ===== Visual Studio =====
+.vs/
+*.vcxproj.user
+*.suo
+*.sdf
+*.opensdf
+Debug/
+Release/
+x64/
+x86/
+
+# ===== Code::Blocks =====
+*.depend
+*.layout
+obj/
+bin/
+
+# ===== Generated Data Files (CSV runtime data) =====
+# Comment these out if you WANT to upload sample data
+users.csv
+transactions.csv
+investments.csv
+loans.csv
+goals.csv
+budgets.csv
+report_user_*.csv
+
+# ===== OS files =====
+.DS_Store
+Thumbs.db
+
+# ===== Editor/IDE =====
+.vscode/
+*.swp
