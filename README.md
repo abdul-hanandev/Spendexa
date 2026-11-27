@@ -1,25 +1,23 @@
-# 💰 Spendexa
+# Spendexa (C++) — Personal Finance Console App
 
-### A Console-Based C++ Personal Finance Management System
+### Original academic data structures project
 
-*Bridging theoretical Data Structures & Algorithms with real-world fintech architecture*
+The predecessor to [Spendexa-Web](https://github.com/abdul-hanandev/Spendexa-Web), a separate full-stack React, TypeScript and PostgreSQL rebuild.
 
 [![C++](https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=c%2B%2B&logoColor=white)](https://isocpp.org/)
 [![OOP](https://img.shields.io/badge/Paradigm-OOP-blue?style=for-the-badge)](#)
 [![Status](https://img.shields.io/badge/Status-Completed-success?style=for-the-badge)](#)
 [![License](https://img.shields.io/badge/License-Academic-lightgrey?style=for-the-badge)](#)
 
-</div>
-
 ---
 
 ## 📖 Overview
 
-**Spendexa** is a console-based C++ personal finance management system built as a semester project for **CMP-210 (Data Structures & Algorithms)**. It demonstrates the practical application of **five mandatory data structures** within a real-world financial technology context — achieving **O(log n)** account retrieval via Binary Search Trees and **O(1)** authentication via a custom-built Hash Table.
+**Spendexa** is a console-based C++ personal finance management system built as a semester project for **CMP-210 (Data Structures & Algorithms)**. It demonstrates the practical application of **five mandatory data structures** within a real-world financial technology context — illustrating average-case O(log n) account lookup with a reasonably balanced binary search tree and average-case O(1) hash-table lookup under suitable load and distribution. These are theoretical complexities, not measured benchmarks.
 
-With **~2,100 lines of structured code** across **30+ files** and **19 classes**, Spendexa goes beyond a typical academic assignment — it implements multi-user authentication, complete portfolio management (transactions, investments, loans, budgets, goals), and automated CSV reporting, all wrapped in a clean OOP architecture.
+The application demonstrates account workflows, portfolio tracking, budgets, goals and CSV reporting within an object-oriented design.
 
-> Traditional personal finance tracking relies on spreadsheets or scattered notes — leading to data fragmentation, plain-text security risks, and zero correlation between budgets, goals, and spending. Spendexa solves this through structured data organization, secure authentication, and fully integrated financial tracking.
+> Academic prototype only. Use fictional data; it is not designed for storing sensitive financial records.
 
 ---
 
@@ -30,7 +28,7 @@ With **~2,100 lines of structured code** across **30+ files** and **19 classes**
 | 🌳 | **5 mandatory data structures** with full complexity justification |
 | 🏗️ | **19-class OOP architecture** — encapsulation, abstraction, composition |
 | 💾 | **Persistent storage** across 6 CSV file types |
-| 🔐 | **Multi-layered security** — hashed lookups, account lockout, DOB-verified recovery |
+| 🔐 | **Academic authentication workflows** — hash-table lookup, account lockout, DOB-based recovery |
 | 📊 | **Cross-module reporting** — aggregated net worth, income/expense, investments & loans |
 
 ---
@@ -59,7 +57,7 @@ int AuthManager::hashEmail(const string& email) const {
     return h % SIZE;              // SIZE = 1000 buckets
 }
 ```
-Fast bit-shift operations, strong distribution for string keys, and a low collision rate for email-based lookups.
+DJB2 is used for hash-table key lookup. It is not a cryptographic password-hashing algorithm.
 
 **BST Insertion (Recursive)**
 ```cpp
@@ -78,7 +76,7 @@ Account* AccountBST::insertRec(Account* node, Account* acc) {
 | Feature | Algorithm | Time | Space |
 |---|---|---|---|
 | User Login | Hash Lookup | O(1) avg | O(1) |
-| Account Retrieval | BST Search | O(log n) | O(h) |
+| Account Retrieval | BST Search | O(h), average O(log n) under balance assumptions; worst O(n) | O(h) |
 | Display All Accounts | In-Order Traversal | O(n) | O(h) |
 | Transaction Search | Linear Search | O(n) | O(1) |
 | Budget Addition | Linked List Insert | O(1) | O(1) |
@@ -153,7 +151,7 @@ All sensitive data is kept `private` with controlled access via getters/setters 
 
 ---
 
-## 🔐 Security Features
+## Authentication design and limitations
 
 - ✅ Account lockout after **3 failed password attempts**
 - ✅ Password policy: minimum 6 characters, requires both letters & digits
@@ -161,6 +159,8 @@ All sensitive data is kept `private` with controlled access via getters/setters 
 - ✅ No direct public access to financial balances (strict encapsulation)
 
 ---
+
+The original CSV schema includes a password field and DOB-based recovery. Do not use real credentials or sensitive records in this academic prototype. Encapsulation and hash-table lookup do not establish production-grade security.
 
 ## 🗂️ Data Persistence
 
@@ -193,7 +193,7 @@ Data integrity is enforced via existence checks, empty-line skipping, per-user f
 
 ```bash
 # Clone the repository
-git clone https://github.com/Abdul-Hanan-07/Spendexa.git
+git clone https://github.com/abdul-hanandev/Spendexa.git
 cd Spendexa
 
 # Compile (adjust filenames to your compiler setup)
@@ -258,27 +258,10 @@ User: Hanan | Cash: 1000 | Net Worth: 106000 | Goals: 1
 
 ---
 
-## 👤 Author
+## Author
 
-**Abdul Hanan**
-BSCS Student, University of the Punjab (PUGC)
-Built as the final project for **CMP-210 — Data Structures & Algorithms**
+[Abdul Hanan](https://github.com/abdul-hanandev) — Software Engineer and Co-Founder & Technical Lead at [Hantalyze](https://hantalyze.com), pursuing BS Computer Science at the University of the Punjab.
 
----
+[LinkedIn](https://www.linkedin.com/in/abdul-hanandev/) · [GitHub](https://github.com/abdul-hanandev) · [Hantalyze](https://hantalyze.com)
 
-<div align="center">
-
-### 📜 Declaration of Originality
-
-This project was solely designed and implemented by the author as part of 4th-semester coursework.
-All data structures, business logic, and file management systems are original work.
-
-</div>
-
----
-
-<div align="center">
-
-⭐ If you found this project interesting, consider giving it a star!
-
-</div>
+This repository is the original CMP-210 Data Structures & Algorithms coursework. See [Spendexa-Web](https://github.com/abdul-hanandev/Spendexa-Web) for the later web rebuild.
