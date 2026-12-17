@@ -2,7 +2,7 @@
 
 ### Original academic data structures project
 
-The predecessor to [Spendexa-Web](https://github.com/abdul-hanandev/Spendexa-Web), a separate full-stack React, TypeScript and PostgreSQL rebuild.
+The predecessor to Spendexa-Web, a separate full-stack React, TypeScript and PostgreSQL rebuild whose source is private. [Web demo (sign-in required)](https://spendexa-web.vercel.app/).
 
 [![C++](https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=c%2B%2B&logoColor=white)](https://isocpp.org/)
 [![OOP](https://img.shields.io/badge/Paradigm-OOP-blue?style=for-the-badge)](#)
@@ -133,7 +133,7 @@ User → AuthManager → AccountBST → Account → [Transactions | Investments 
 - `AuthManager` *has-a* hash table of `User` objects
 - `BudgetList` *has-a* chain of `Budget` nodes
 
-All sensitive data is kept `private` with controlled access via getters/setters — for example, `User` exposes no direct mutation of `failedAttempts` or `locked`, enforcing the account-lockout policy strictly through class methods.
+Class members are encapsulated with controlled access via getters/setters — for example, `User` exposes no direct mutation of `failedAttempts` or `locked`, enforcing the account-lockout policy strictly through class methods.
 
 ---
 
@@ -228,7 +228,7 @@ g++ -std=c++17 *.cpp -o spendexa
 
 <div align="center">
 
-**User Dashboard**
+**User Dashboard (illustrative console output)**
 
 </div>
 
@@ -260,8 +260,8 @@ User: Hanan | Cash: 1000 | Net Worth: 106000 | Goals: 1
 
 ## Author
 
-[Abdul Hanan](https://github.com/abdul-hanandev) — Software Engineer and Co-Founder & Technical Lead at [Hantalyze](https://hantalyze.com), pursuing BS Computer Science at the University of the Punjab.
+[Abdul Hanan](https://github.com/abdul-hanandev) — Software Engineer and Co-Founder & CEO of [Hantalyze](https://hantalyze.com).
 
 [LinkedIn](https://www.linkedin.com/in/abdul-hanandev/) · [GitHub](https://github.com/abdul-hanandev) · [Hantalyze](https://hantalyze.com)
 
-This repository is the original CMP-210 Data Structures & Algorithms coursework. See [Spendexa-Web](https://github.com/abdul-hanandev/Spendexa-Web) for the later web rebuild.
+This repository is the original CMP-210 Data Structures & Algorithms coursework. See the [Spendexa-Web demo (sign-in required)](https://spendexa-web.vercel.app/) for the later web rebuild.
